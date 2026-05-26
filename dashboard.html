@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krshi Help - Operations Terminal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body light-theme">
+    
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-leaf"></i> <span>Krshi Help</span>
+        </div>
+        <div class="user-profile-badge">
+            <div class="avatar"><i class="fa-solid fa-user-gear"></i></div>
+            <div class="user-meta">
+                <h4 id="userBadgeName">Loading Farmer...</h4>
+                <p id="userBadgeEmail">account@terminal.com</p>
+            </div>
+        </div>
+        <ul class="sidebar-links">
+            <li class="active"><a href="#dashboard"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="side_panel">Analytics Dashboard</span></a></li>
+            <li><a href="#" id="logoutBtn"><i class="fa-solid fa-power-off text-danger"></i> <span data-i18n="side_logout">Terminate Session</span></a></li>
+        </ul>
+        <div class="sidebar-preferences">
+            <select id="langSelect" class="lang-dropdown">
+                <option value="english">English</option>
+                <option value="hindi">हिन्दी</option>
+                <option value="odia">ଓଡ଼ିଆ</option>
+            </select>
+            <button id="themeToggle" class="theme-btn btn-block"><i class="fa-solid fa-moon"></i> Theme</button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-top-nav">
+            <div class="menu-toggle-btn"><i class="fa-solid fa-bars"></i></div>
+            <h2 data-i18n="dash_welcome">Operational Analytics Terminal</h2>
+            <div class="current-date-badge" id="liveClock">2026-05-26 13:31:06</div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="grid grid-3">
+                <div class="glass-card col-span-2 weather-card-panel">
+                    <div class="card-header-styled">
+                        <h3><i class="fa-solid fa-cloud-sun"></i> <span data-i18n="weather_card_title">Atmospheric Weather Core</span></h3>
+                        <div class="weather-search-box">
+                            <input type="text" id="weatherCityInput" class="form-control sm-input" placeholder="Search operational city...">
+                            <button id="fetchWeatherBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <div id="weatherLoader" class="loader-overlay hidden"><div class="spinner"></div></div>
+                    <div id="weatherContent" class="weather-content-layout">
+                        <div class="weather-primary-info">
+                            <div id="weatherIconContainer"><i class="fa-solid fa-cloud icon-massive animate-pulse"></i></div>
+                            <div>
+                                <h1 id="wTemp">--°C</h1>
+                                <h4 id="wCity">No Operational Target Configured</h4>
+                                <p id="wDesc" class="text-muted">Perform search using the control field above.</p>
+                            </div>
+                        </div>
+                        <div class="weather-metrics-grid">
+                            <div class="metric-mini-pill">
+                                <i class="fa-solid fa-droplet text-info"></i>
+                                <div><span data-i18n="w_humidity">Humidity</span><h4 id="wHumidity">--%</h4></div>
+                            </div>
+                            <div class="metric-mini-pill">
+                                <i class="fa-solid fa-cloud-showers-heavy text-primary"></i>
+                                <div><span data-i18n="w_precipitation">Precipitation</span><h4 id="wRain">-- mm</h4></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card status-evaluation-card">
+                    <h3><i class="fa-solid fa-shield-halved"></i> <span data-i18n="health_card_title">System Health Matrix</span></h3>
+                    <div class="health-display-container text-center">
+                        <div id="healthBadge" class="health-badge status-neutral">--</div>
+                        <p id="healthDescription" class="text-muted margin-t-20" data-i18n="health_placeholder">Provide soil metrics input matrix on the evaluation panel below to compile health vectors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-2 margin-t-30">
+                <div class="glass-card input-matrix-card">
+                    <h3><i class="fa-solid fa-sliders"></i> <span data-i18n="matrix_input_title">Soil & Climate Data Entry</span></h3>
+                    <form id="recommendationForm" class="margin-t-20">
+                        <div class="grid grid-3 gap-sm">
+                            <div class="form-group">
+                                <label>N (Nitrogen)</label>
+                                <input type="number" id="soilN" class="form-control" required min="0" max="200" placeholder="e.g. 70">
+                            </div>
+                            <div class="form-group">
+                                <label>P (Phosphorus)</label>
+                                <input type="number" id="soilP" class="form-control" required min="0" max="150" placeholder="e.g. 45">
+                            </div>
+                            <div class="form-group">
+                                <label>K (Potassium)</label>
+                                <input type="number" id="soilK" class="form-control" required min="0" max="150" placeholder="e.g. 40">
+                            </div>
+                        </div>
+                        <div class="grid grid-2 gap-sm margin-t-10">
+                            <div class="form-group">
+                                <label>Temperature (°C)</label>
+                                <input type="number" id="soilTemp" step="0.1" class="form-control" required min="-10" max="60" placeholder="e.g. 28.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Humidity (%)</label>
+                                <input type="number" id="soilHumidity" class="form-control" required min="0" max="100" placeholder="e.g. 75">
+                            </div>
+                        </div>
+                        <div class="grid grid-2 gap-sm margin-t-10">
+                            <div class="form-group">
+                                <label>Rainfall (mm)</label>
+                                <input type="number" id="soilRain" class="form-control" required min="0" max="1000" placeholder="e.g. 150">
+                            </div>
+                            <div class="form-group">
+                                <label>Soil pH</label>
+                                <input type="number" id="soilPH" step="0.1" class="form-control" required min="0" max="14" placeholder="e.g. 6.5">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block margin-t-20"><i class="fa-solid fa-gears"></i> <span data-i18n="btn_compute">Compute Optimized Ruleset</span></button>
+                    </form>
+                </div>
+
+                <div class="glass-card output-results-card">
+                    <h3><i class="fa-solid fa-square-poll-vertical"></i> <span data-i18n="recommendation_card_title">Target Recommendations</span></h3>
+                    <div id="recommendationPlaceholder" class="recommendation-results text-center margin-t-20">
+                        <div class="crop-result-pill">--</div>
+                        <div class="suggestions-stream-box text-left margin-t-20">
+                            <h4 data-i18n="suggestions_title">Farming Structural Suggestions:</h4>
+                            <ul id="suggestionsList" class="suggestions-list-element">
+                                <li class="text-muted" data-i18n="suggestions_placeholder">Submit telemetry log entry values to print diagnostic feedback steps.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card margin-t-30 historical-datatable-panel">
+                <div class="card-header-styled">
+                    <h3><i class="fa-solid fa-database"></i> <span data-i18n="history_title">Persisted Verification Log Entries</span></h3>
+                    <button id="clearHistoryBtn" class="btn btn-outline btn-sm text-danger"><i class="fa-solid fa-trash-can"></i> Clear History Logs</button>
+                </div>
+                <div class="table-responsive-container margin-t-20">
+                    <table class="historical-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>N-P-K Matrix</th>
+                                <th>Env State (T / H / R / pH)</th>
+                                <th>Recommended Output</th>
+                                <th>Health Vector</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted" data-i18n="history_empty">No computations verified within browser sandboxed memory storage instances.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/recommendation.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

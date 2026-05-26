@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krshi Help - Create Account</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body light-theme">
+    <div class="auth-wrapper">
+        <div class="glass-card auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-back-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+                <div class="auth-logo"><i class="fa-solid fa-leaf text-accent"></i></div>
+                <h2 data-i18n="auth_signup_title">Join Krshi Help Ecosystem</h2>
+                <p data-i18n="auth_signup_subtitle">Create localized metrics database profiles</p>
+            </div>
+            
+            <div id="alertBox" class="alert hidden"></div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label data-i18n="label_name"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" class="form-control" required placeholder="Farmer Name">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required placeholder="Minimum 6 characters">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_signup_submit">Initialize System Profile</button>
+            </form>
+            <div class="auth-footer">
+                <span data-i18n="auth_has_account">Already registered?</span> <a href="login.html" data-i18n="auth_login_link">Login Here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
